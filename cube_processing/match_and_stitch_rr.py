@@ -27,22 +27,22 @@ def sort_by_channel_and_band(paths):
 
     return sorted(paths, key=key_func)
 
-extension = 'PSF_SOURCE'
+extension = 'SCI'
 out_dir = Path('/home/Alex/work_dir/RR/JWST/stitched')
 
 out_dir.mkdir(exist_ok=True)
 
 if extension == 'SCI':
-    spec_dir = Path('/home/Alex/work_dir/RR/JWST/with_psf')
+    spec_dir = Path('/home/Alex/work_dir/RR/JWST/with_psf_cont')
 elif extension == 'PSF':
     spec_dir = Path('/home/Alex/work_dir/RR/JWST/psf')
 elif extension == 'PSF_SOURCE':
     spec_dir = Path('/home/Alex/work_dir/RR/JWST/psf_source')
    
-positions = ['c1001_t001', 'c1004_t004', 'c1023_t023', ]
+positions = ['c1023_t023', 'c1001_t001', 'c1004_t004', ]
 
 for position in positions:
-    target_file = f'jw05749-{position}_miri_ch1-short_s3d.fits'
+    target_file = f'jw05749-{position}_miri_ch3-short_s3d.fits'
     target_cube = Spectrum.read(spec_dir / target_file)
     file_list = list(spec_dir.glob(f'*{position}*'))
     file_list = [item for item in file_list if item.match('*s3d.fits')]
